@@ -1,1 +1,120 @@
-# vcf-mgmt-pack-network-observability
+# VCF Mgmt Pack for Network Observability
+
+Network observability from Broadcom, inside **VMware Cloud Foundation (VCF) Operations**.
+
+> **Preview.** This build is **unsigned** (VCF Operations asks you to confirm it) and the final EULA text is pending.
+> It is not yet on the VMware Marketplace. This first phase covers **AppNeta**; see [Delivered in phases](#delivered-in-phases).
+
+## What is a VCF Operations management pack?
+
+[VCF Operations](https://www.vmware.com/products/cloud-infrastructure/vcf-operations) is the operations console of VMware
+Cloud Foundation: it monitors the health, performance and capacity of the private cloud, raises alerts, and offers
+dashboards, views and reports. Out of the box it knows the VMware stack.
+
+A **management pack** (VCF Operations also calls them *integrations*) extends that monitoring to a data source outside the
+VMware stack ([Broadcom documentation](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/infrastructure-operations/extending-monitoring-capabilities/installing-and-configuring-management-packs-in-vcf-operations-from-vmware-marketplace/copy-of-about-vrealize-operations-management-packs.html)).
+It is a `.pak` file that an administrator installs from the Repository tab. Once installed, the pack adds the source's
+objects, metrics, properties and relationships to VCF Operations, together with alerts and dashboards for them. The value:
+
+- **One console.** The team that runs the private cloud sees the other source's state where it already works, without
+  switching tools or logins.
+- **The same tooling for everything.** The new objects get VCF Operations' own alerting, policies, dashboards, views,
+  reports, history and search, and the team's existing processes (notifications, ticketing) apply to them too.
+- **Shared facts across teams.** The infrastructure team and the team that owns the source look at the same objects and
+  the same alerts, which shortens the "is it the network or the servers?" conversation.
+
+## Why a network observability pack
+
+When an application is slow, the cause is often in the network between users, sites, data centers and cloud services,
+and much of that network is not visible from the infrastructure console. **Network Observability by Broadcom** covers both
+sides: **DX NetOps** monitors the networks you own (device and interface performance, faults and root cause, topology),
+and **AppNeta** monitors the paths across networks you do not own, such as the internet and cloud providers, with active
+tests from monitoring points ([Broadcom documentation](https://techdocs.broadcom.com/us/en/ca-enterprise-software/it-operations-management/dx-netops/24-3/netops-value-drivers-and-use-cases/end-to-end-coverage.html)).
+
+This pack brings that network view into VCF Operations, so the teams that run the private cloud can see network health,
+network path performance and network alerts next to everything else they monitor, and open the network tool for the
+details when they need them.
+
+## Delivered in phases
+
+| Phase | Data sources | Status |
+|---|---|---|
+| **Phase I** | **AppNeta**: monitoring points, network paths and their routes, web paths | **This release** (preview) |
+| **Phase II** | **DX NetOps**: Performance Management (NetOps Portal), Spectrum (faults), Topology | Planned for Q1 2027 |
+
+Phase II is planned as an upgrade of this same pack, so the accounts and objects you set up in Phase I carry forward.
+
+![How the pack works: data sources on the left, the management pack in the middle, VCF Operations on the right](docs/images/how-it-works.svg)
+
+## What you get in Phase I
+
+- **Objects:** AppNeta Organization > Monitoring Point > Network Path > Route Network, and Web Path (under its monitoring
+  point and its related network path).
+- **Network path metrics:** latency, round trip time, data loss, jitter, capacity, and status; dual-ended paths also by
+  direction. Each path's current route as route networks in route order, with the hops each network answered.
+- **Web path metrics:** transaction time (network, server and browser parts), availability, HTTP status code, status.
+- **Alerts** that follow AppNeta's own status: path threshold violated (naming the broken threshold and the measured value),
+  lost connectivity, not being monitored, monitoring point offline, web path test violated or failing.
+- **ACTIONS links** from a network path or web path to its page in the AppNeta portal.
+- **Five dashboards**, none tied to one account: Executive Summary, Deployment Summary, Path Route, End to End, Web Paths.
+
+## Requirements
+
+- VCF Operations **9.1** or later (9.1 is the version we tested; the pack declares 9.1.0 as its minimum).
+- An AppNeta tenant and an **API token** for the organization to monitor.
+- The VCF Operations collector must reach the tenant over HTTPS (443). The pack trusts the certificate you accept when you
+  add the account; it never turns certificate checks off.
+
+## Download
+
+Get the `.pak` file and `SHA256SUMS.txt` from the [latest release](https://github.com/DXNETOPS-FieldDev/vcf-mgmt-pack-network-observability/releases/latest). Check the file before you upload it:
+
+```
+shasum -a 256 -c SHA256SUMS.txt          # macOS or Linux, in the download folder
+certutil -hashfile <file>.pak SHA256     # Windows: compare with SHA256SUMS.txt
+```
+
+## Quick start
+
+1. Read [Known limits](docs/KNOWN-LIMITS.md) once: it is short, and it says what has and has not been tested.
+2. **Install:** VCF Operations > Administration > Integrations > Repository > **ADD**, pick the `.pak`, tick **Ignore the
+   PAK file signature checking** (the preview is unsigned), upload, accept, and wait until every node shows *Applied and
+   Cleaned*. Details: [Install and configure](docs/INSTALL.md).
+3. **Add an account:** Integrations > Accounts > **ADD ACCOUNT** > *VCF Mgmt Pack for Network Observability*. Enter your
+   AppNeta **Organization ID**, your **tenant host** (for example `yourcompany.pm.appneta.com`) and a credential with your
+   **API token**. Accept the tenant's certificate when asked, then **VALIDATE CONNECTION**.
+4. Wait two collection cycles (about 10 minutes) for objects and metrics, and about 15 minutes after the install for the
+   dashboards to finish importing.
+
+Coming from an earlier preview named *NetOps AppNeta Management Pack*? Uninstall it **before** installing this pack; see
+[Install and configure](docs/INSTALL.md), section 1.
+
+## Using it
+
+| Dashboard | The question it answers |
+|---|---|
+| **AppNeta Executive Summary** | Is the network healthy, and what is broken right now? |
+| **AppNeta - Deployment Summary** | What is deployed, and is it all reporting? |
+| **AppNeta - Path Route** | How does one path perform, and which networks does it cross? |
+| **AppNeta - End to End** | Is the delay inside our network or beyond it? |
+| **AppNeta - Web Paths** | How are the web applications doing for users? |
+
+From an alert to the cause: open the alert's object (for a violated path, the symptoms name the broken threshold, the
+value measured when the violation began, and since when), then **ACTIONS > Open Network Path in AppNeta** for the full
+picture in the AppNeta portal.
+
+## Documentation
+
+- [Install and configure](docs/INSTALL.md): install, account settings, checks, alerts, upgrade and removal.
+- [Release notes](docs/RELEASE-NOTES.md): what the pack collects and shows, and what changed.
+- [Known limits](docs/KNOWN-LIMITS.md): what it does not do yet, and what has and has not been tested.
+
+## Feedback and support
+
+Questions, problems and ideas: open an issue in this repository's [Issues](https://github.com/DXNETOPS-FieldDev/vcf-mgmt-pack-network-observability/issues) tab.
+It helps to include your VCF Operations version, the pack version (Repository tab), and roughly how many network paths your
+AppNeta organization has. Please never post API tokens, passwords or other credentials in an issue.
+
+## License
+
+The pack is provided under the end user license agreement it shows during installation (final text pending).
