@@ -67,7 +67,7 @@ Phase II is planned as an upgrade of this same pack, so the accounts and objects
 
 ## Download
 
-Get the `.pak` file and `SHA256SUMS.txt` from the [latest release](https://github.com/DXNETOPS-FieldDev/vcf-mgmt-pack-network-observability/releases/latest). Check the file before you upload it:
+Get the `.pak` file and `SHA256SUMS.txt` from the [Releases page](https://github.com/DXNETOPS-FieldDev/vcf-mgmt-pack-network-observability/releases) (the newest build is at the top). Check the file before you upload it:
 
 ```
 shasum -a 256 -c SHA256SUMS.txt          # macOS or Linux, in the download folder
