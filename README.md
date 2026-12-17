@@ -40,8 +40,8 @@ details when they need them.
 | Phase | Outcome | What it covers | Status |
 |---|---|---|---|
 | **Phase I** | **User experience**: see beyond the private cloud | network paths across ISPs, the internet, SaaS and public cloud, and web application tests (from AppNeta) | **This release** (preview) |
-| **Phase II** | **Compliance**: configuration and policy of the underlay | configuration drift and policy violations on the switches, firewalls and load balancers that carry your VCF hosts (from Network Configuration Management) | Planned for Q1 2027 |
-| **Phase II** | **Infrastructure**: the physical fabric beneath the private cloud | device and interface performance, faults and root cause, and how devices connect (from DX NetOps) | Planned for Q1 2027 |
+| **Phase II** | **Compliance**: configuration and policy of the underlay | configuration drift and policy violations on the switches, firewalls and load balancers that carry your VCF hosts (from Network Configuration Management) | Planned |
+| **Phase II** | **Infrastructure**: the physical fabric beneath the private cloud | device and interface performance, faults and root cause, and how devices connect (from DX NetOps: performance, fault, topology) | Planned |
 
 Phase II is planned as an upgrade of this same pack, so the accounts and objects you set up in Phase I carry forward.
 
@@ -65,7 +65,7 @@ Phase II is planned as an upgrade of this same pack, so the accounts and objects
 
 ## Requirements
 
-- VCF Operations **9.1** or later (9.1 is the version we tested; the pack declares 9.1.0 as its minimum).
+- VCF Operations **9.1** or later (9.1 is the tested version; the pack declares 9.1.0 as its minimum).
 - For each AppNeta organization to monitor, three values for the VCF Operations account:
     - its **Organization ID**, a number: in the AppNeta portal, hover over your user name at the top right (it shows
       *Organization ID*), or read it from the page address;
@@ -108,7 +108,7 @@ Coming from an earlier preview named *NetOps AppNeta Management Pack*? Uninstall
 | **AppNeta Executive Summary** | Is the network healthy, and what is broken right now? |
 | **AppNeta - Deployment Summary** | What is deployed, and is it all reporting? |
 | **AppNeta - Path Route** | How does one path perform, and which networks does it cross? |
-| **AppNeta - End to End** | Is the delay inside our network or beyond it? |
+| **AppNeta - End to End** | Is the delay inside your network or beyond it? |
 | **AppNeta - Web Paths** | How are the web applications doing for users? |
 
 From an alert to the cause: open the alert's object (for a violated path, the symptoms name the broken threshold, the

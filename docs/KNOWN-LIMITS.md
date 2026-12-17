@@ -1,20 +1,20 @@
 # VCF Mgmt Pack for Network Observability 1.0.0: known limits (PREVIEW)
 
-Preview build 1.0.0.000013 (2026-12-15). Each item says whether we saw it, read it from vendor material, or infer it.
+Preview build 1.0.0.000013 (2026-12-15). Each item says whether it was seen in testing, reported, read from vendor material, or inferred.
 
 ## Release status
 - **Unsigned preview.** VCF Operations asks you to ignore the signature check and confirm an unsigned pack. A
   Broadcom-signed build for the Marketplace listing will follow.
 - **EULA pending:** the bundled EULA text will be replaced by the Broadcom text before the signed release.
-- **Tested on VCF Operations 9.1** (one 3-node lab cluster, ours), and 9.1.0 is the declared minimum. A partner reports it
-  running on **9.1.1**, and still working after upgrading VCF Operations to **9.1.2** (partner report, not tested by us). Tell us
-  if you need an older version.
+- **Tested on VCF Operations 9.1** (one 3-node lab cluster), and 9.1.0 is the declared minimum. Reported running on
+  **9.1.1**, and still working after upgrading VCF Operations to **9.1.2** (reported finding; not part of testing). Older
+  versions are not tested; open an issue if you need one.
 - Dashboards checked from one administrator login; other roles untested.
-- **A live HTTPS connection to an AppNeta tenant works (partner report, 2026-12):** VCF asked to accept the tenant's
+- **A live HTTPS connection to an AppNeta tenant works (reported finding, 2026-12):** VCF asked to accept the tenant's
   certificate and collection ran directly over HTTPS (4 monitoring points, 72 network paths, 59 web paths; collection about
-  15 seconds of the 5-minute cycle). Our own lab cannot complete TLS to AppNeta and reads it through a test relay (a setting
-  this build does not have).
-- **First account: errors seen while adding it (partner report, 2026-12-02).** All three came while configuring the account,
+  15 seconds of the 5-minute cycle). The test lab cannot complete TLS to AppNeta and reads it through a test relay (a
+  setting this build does not have).
+- **First account: errors seen while adding it (reported finding, 2026-12-02).** All three came while configuring the account,
   not installing the pack, and look like VCF Operations' own certificate and validation steps rather than the pack (inferred):
     - **SSL error** on the first Validate Connection, before the tenant certificate was accepted; validation and collection
       worked once the (fingerprint-checked) certificate was accepted.
@@ -45,7 +45,7 @@ Preview build 1.0.0.000013 (2026-12-15). Each item says whether we saw it, read 
 - To quiet one, turn its alert definition off in your VCF policy (the policy's alert definitions, filter "AppNeta"; exact
   menu path to be confirmed in VCF 9.1), for example "AppNeta network path is not being monitored". The data, the
   dashboards and the other alerts keep working.
-- "AppNeta web path test is violated or failing" is covered by unit tests; we have not yet confirmed it raising in VCF.
+- "AppNeta web path test is violated or failing" is covered by unit tests; not yet seen raising in VCF in testing.
 
 ## Data
 - **"Violated since" is when VCF Operations first saw the violation, in UTC.** AppNeta's API gives no violation start time,
@@ -58,10 +58,10 @@ Preview build 1.0.0.000013 (2026-12-15). Each item says whether we saw it, read 
   errors). A violation of an expected HTTP status code leaves it at None, because the API gives no detail for it (seen).
 - **Hops are not objects.** Each route network lists its answered hops as text. Route networks sit directly under their
   path, with their order in the route as the Route Sequence metric: the Path Route table lists them in route order, but its
-  relationship view sorts them by name (seen on our lab).
+  relationship view sorts them by name (seen in testing).
 - **Route networks come and go with the route.** A route network that is no longer on its path's route for two collections in
   a row is marked as no longer existing, so it does not count as an object without data; when the route takes it again it is the
-  same VCF object with its history (seen on our lab: 937 of 937 networks kept their VCF ID over 8.5 hours while several an
+  same VCF object with its history (seen in testing: 937 of 937 networks kept their VCF ID over 8.5 hours while several an
   hour left and returned). Once VCF has deleted it (Deleted Objects retention), a network that returns is a new object
   (inferred).
 - **Relationships are sent when they change,** plus a full update after an adapter restart and once a day. A link removed by hand
@@ -73,16 +73,16 @@ Preview build 1.0.0.000013 (2026-12-15). Each item says whether we saw it, read 
   the code; not yet seen on a private-only route).
 - **Organizations with more than 1000 paths: paging tested only on a small organization.** The pack reads AppNeta lists in
   pages of 1000, up to 20,000 network paths and 20,000 web paths; beyond that the rest are missing, with a warning in the adapter
-  log. We tested paging with small pages on a 126-path organization (the same objects as one page), not yet on an organization
+  log. Paging was tested with small pages on a 126-path organization (the same objects as one page), not yet on an organization
   above 1000 paths; about a quarter of AppNeta organizations are larger than 1000 (AppNeta team). The monitoring point list is
   one call and is treated as possibly cut off at 1000 monitoring points.
 - **Large organizations may see routes update slowly.** Routes are one AppNeta call per path every 15 minutes, and AppNeta
   slows down callers that make many calls in a few minutes, so in an organization with thousands of paths some routes may be
-  refreshed late (inferred from AppNeta's rate limit on our test organization; not seen on a large organization).
+  refreshed late (inferred from AppNeta's rate limit on the test organization; not seen on a large organization).
 - **Objects removed in AppNeta leave VCF, with their VCF history.** The pack marks a monitoring point, network path or web path
   that AppNeta no longer lists in two collections in a row as no longer existing (its route networks with it; see above for a
   route network that only left its route), and VCF deletes it
-  after its Deleted Objects retention (Global Settings; 168 hours on our lab). AppNeta keeps its own history. Seen on our lab: a
+  after its Deleted Objects retention (Global Settings; 168 hours in the test lab). AppNeta keeps its own history. Seen in testing: a
   deleted path and its web path were still in VCF after the first collection and left VCF search after the second (about 10
   minutes). The pack retires nothing in a cycle where a list failed or reached the most the pack reads.
 - AppNeta answers HTTP 429 when called too fast; the pack backs off and retries, and keeps its own concurrency low.

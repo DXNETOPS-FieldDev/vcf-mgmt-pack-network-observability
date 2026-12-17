@@ -37,7 +37,7 @@
   <text x="150" y="348" text-anchor="middle" font-size="12" fill="#4a5866">performance, faults, topology</text>
   <text x="150" y="366" text-anchor="middle" font-size="11.5" font-style="italic" fill="#4a5866">from DX NetOps</text>
   <rect x="166" y="396" width="110" height="20" rx="10" fill="#a7b1bb"/>
-  <text x="221" y="410" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Phase II · Q1 2027</text>
+  <text x="221" y="410" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Phase II · planned</text>
 
   <!-- arrows into the pack -->
   <line x1="262" y1="113" x2="368" y2="200" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#arrow)"/>

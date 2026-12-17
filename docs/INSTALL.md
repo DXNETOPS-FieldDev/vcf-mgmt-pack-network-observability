@@ -25,7 +25,7 @@ status). Status alerts, links from each path into the AppNeta portal, and five d
 under its final name and a new internal identifier, so VCF Operations treats it as a different pack: nothing carries over.
 Before installing it, delete your NetOps AppNeta accounts (Integrations > Accounts), then uninstall the NetOps AppNeta pack
 (Repository). Its dashboards have the same names and IDs as this pack's, so **uninstall the old pack first**: uninstalling it
-after this build is installed also removes this pack's dashboards (seen on our lab; installing a newer build brings them back).
+after this build is installed also removes this pack's dashboards (seen in testing; installing a newer build brings them back).
 Then install this build and add your accounts again; AppNeta history in VCF Operations starts again (AppNeta keeps its own).
 
 1. **Operate > Administration > Integrations > Repository**, then **ADD**.
@@ -60,7 +60,7 @@ Advanced settings (all optional; the defaults suit most tenants):
 Accept the tenant's certificate when VCF asks (check its fingerprint). **VALIDATE CONNECTION** succeeds when the pack can
 read the organization's monitoring points (it reports success or the error, not a list). **ADD**. If the account form shows
 an error on the first try but the account appears in the list, check it on the first collection before adding it again.
-Seen by a partner: an SSL error before the certificate is accepted (accept it, validate again), a 404 when the temporary
+Reported findings: an SSL error before the certificate is accepted (accept it, validate again), a 404 when the temporary
 validation ID has expired (validate again), and a 500 after the account was created (the account works; keep it). See Known
 limits, "First account".
 
@@ -88,7 +88,7 @@ To turn one off, switch its alert definition off in your VCF policy (see Known l
 
 ## Upgrade and removal
 - Upgrade: install a newer PAK the same way; accounts and objects are kept.
-- Removal: delete the accounts first, then uninstall the pack from the Repository tab. Done on our lab with an earlier
+- Removal: delete the accounts first, then uninstall the pack from the Repository tab. Tested with an earlier
   preview: the pack and its dashboards were removed.
 
 ## Support
