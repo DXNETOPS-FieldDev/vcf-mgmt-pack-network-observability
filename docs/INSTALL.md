@@ -10,9 +10,13 @@ status). Status alerts, links from each path into the AppNeta portal, and five d
 ## Requirements
 - VCF Operations 9.1 or later (9.1 is the only version tested, and the pack declares 9.1.0 as its minimum).
 - For each AppNeta organization to monitor, three values for the VCF Operations account:
-    - its **Organization ID**, a number: it appears in the address of AppNeta portal pages as `st=<number>`;
-    - your **tenant host**, the AppNeta portal host name (for example `yourcompany.pm.appneta.com`);
-    - an **API token** for that organization, created in the AppNeta portal under your user profile > **API Access Tokens**.
+    - its **Organization ID**, a number: in the AppNeta portal, hover over your user name at the top right (it shows
+      *Organization ID*), or read it from the page address;
+    - your **tenant host**: the AppNeta app server you use after signing in, for example `app-01.pm.appneta.com`. A
+      company address such as `yourcompany.pm.appneta.com` usually only routes the sign-in through your own SSO, so use
+      the app server name from your browser's address bar after you sign in;
+    - an **API token** for that organization: in the AppNeta portal, **Settings (gear icon) > Manage Access Tokens**. A
+      **View Only** token is enough: the pack only reads metrics and properties.
 - The VCF Operations collector must reach the tenant over HTTPS (443). The pack trusts the certificate you accept when
   you add the account; it never turns certificate checks off.
 
@@ -39,8 +43,8 @@ Then install this build and add your accounts again; AppNeta history in VCF Oper
 |---|---|
 | Name | anything, for example `AppNeta <tenant> org <id>` |
 | AppNeta Organization ID | your AppNeta organization ID (a number). **It identifies the account and every object it creates; changing it later creates new objects.** |
-| AppNeta Tenant Host | the tenant host name, no `https://` (for example `yourcompany.pm.appneta.com`); the field starts empty |
-| Credential | a new **AppNeta Credential** with the **API Token** |
+| AppNeta Tenant Host | the AppNeta app server host name, no `https://` (for example `app-01.pm.appneta.com`; see Requirements); the field starts empty |
+| Credential | a new **AppNeta Credential** with the **API Token** (a View Only token is enough) |
 | Collector | your collector or collector group |
 
 Advanced settings (all optional; the defaults suit most tenants):
