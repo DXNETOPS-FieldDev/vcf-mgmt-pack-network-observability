@@ -7,7 +7,7 @@ Network observability from Broadcom, inside **VMware Cloud Foundation (VCF) Oper
 
 ## What is a VCF Operations management pack?
 
-[VCF Operations](https://www.vmware.com/products/cloud-infrastructure/vcf-operations) is the operations console of VMware
+[VCF Operations](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/infrastructure-operations.html) is the operations console of VMware
 Cloud Foundation: it monitors the health, performance and capacity of the private cloud, raises alerts, and offers
 dashboards, views and reports. Out of the box it knows the VMware stack.
 
@@ -29,7 +29,7 @@ When an application is slow, the cause is often in the network between users, si
 and much of that network is not visible from the infrastructure console. **Network Observability by Broadcom** covers both
 sides: **DX NetOps** monitors the networks you own (device and interface performance, faults and root cause, topology),
 and **AppNeta** monitors the paths across networks you do not own, such as the internet and cloud providers, with active
-tests from monitoring points ([Broadcom documentation](https://techdocs.broadcom.com/us/en/ca-enterprise-software/it-operations-management/dx-netops/24-3/netops-value-drivers-and-use-cases/end-to-end-coverage.html)).
+tests from monitoring points ([Broadcom documentation](https://techdocs.broadcom.com/us/en/ca-enterprise-software/it-operations-management/dx-netops/25-4/netops-value-drivers-and-use-cases/end-to-end-coverage.html)).
 
 This pack brings that network view into VCF Operations, so the teams that run the private cloud can see network health,
 network path performance and network alerts next to everything else they monitor, and open the network tool for the
@@ -37,10 +37,11 @@ details when they need them.
 
 ## Delivered in phases
 
-| Phase | Data sources | Status |
-|---|---|---|
-| **Phase I** | **AppNeta**: monitoring points, network paths and their routes, web paths | **This release** (preview) |
-| **Phase II** | **DX NetOps**: Performance Management (NetOps Portal), Spectrum (faults), Topology | Planned for Q1 2027 |
+| Phase | Outcome | What it covers | Status |
+|---|---|---|---|
+| **Phase I** | **User experience**: see beyond the private cloud | network paths across ISPs, the internet, SaaS and public cloud, and web application tests (from AppNeta) | **This release** (preview) |
+| **Phase II** | **Compliance**: configuration and policy of the underlay | configuration drift and policy violations on the switches, firewalls and load balancers that carry your VCF hosts (from Network Configuration Management) | Planned for Q1 2027 |
+| **Phase II** | **Infrastructure**: the physical fabric beneath the private cloud | device and interface performance, faults and root cause, and how devices connect (from DX NetOps) | Planned for Q1 2027 |
 
 Phase II is planned as an upgrade of this same pack, so the accounts and objects you set up in Phase I carry forward.
 
@@ -72,7 +73,7 @@ Phase II is planned as an upgrade of this same pack, so the accounts and objects
       company address such as `yourcompany.pm.appneta.com` usually only routes the sign-in through your own SSO, so use
       the app server name from your browser's address bar after you sign in;
     - an **API token** for that organization: in the AppNeta portal, **Settings (gear icon) > Manage Access Tokens**. A
-      **View Only** token is enough: the pack only reads metrics and properties.
+      Use a **View Only** (read-only) token: the pack only reads data.
 - The VCF Operations collector must reach the tenant over HTTPS (443). The pack trusts the certificate you accept when you
   add the account; it never turns certificate checks off.
 
@@ -93,7 +94,7 @@ certutil -hashfile <file>.pak SHA256     # Windows: compare with SHA256SUMS.txt
    Cleaned*. Details: [Install and configure](docs/INSTALL.md).
 3. **Add an account:** Integrations > Accounts > **ADD ACCOUNT** > *VCF Mgmt Pack for Network Observability*. Enter your
    AppNeta **Organization ID**, your **tenant host** (for example `app-01.pm.appneta.com`) and a credential with your
-   **API token** (View Only is enough). Accept the tenant's certificate when asked, then **VALIDATE CONNECTION**.
+   **API token** (View Only, read-only). Accept the tenant's certificate when asked, then **VALIDATE CONNECTION**.
 4. Wait two collection cycles (about 10 minutes) for objects and metrics, and about 15 minutes after the install for the
    dashboards to finish importing.
 

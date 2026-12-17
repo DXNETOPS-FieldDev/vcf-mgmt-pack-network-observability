@@ -16,7 +16,7 @@ status). Status alerts, links from each path into the AppNeta portal, and five d
       company address such as `yourcompany.pm.appneta.com` usually only routes the sign-in through your own SSO, so use
       the app server name from your browser's address bar after you sign in;
     - an **API token** for that organization: in the AppNeta portal, **Settings (gear icon) > Manage Access Tokens**. A
-      **View Only** token is enough: the pack only reads metrics and properties.
+      Use a **View Only** (read-only) token: the pack only reads data.
 - The VCF Operations collector must reach the tenant over HTTPS (443). The pack trusts the certificate you accept when
   you add the account; it never turns certificate checks off.
 
@@ -44,7 +44,7 @@ Then install this build and add your accounts again; AppNeta history in VCF Oper
 | Name | anything, for example `AppNeta <tenant> org <id>` |
 | AppNeta Organization ID | your AppNeta organization ID (a number). **It identifies the account and every object it creates; changing it later creates new objects.** |
 | AppNeta Tenant Host | the AppNeta app server host name, no `https://` (for example `app-01.pm.appneta.com`; see Requirements); the field starts empty |
-| Credential | a new **AppNeta Credential** with the **API Token** (a View Only token is enough) |
+| Credential | a new **AppNeta Credential** with the **API Token** (use a View Only, read-only, token) |
 | Collector | your collector or collector group |
 
 Advanced settings (all optional; the defaults suit most tenants):

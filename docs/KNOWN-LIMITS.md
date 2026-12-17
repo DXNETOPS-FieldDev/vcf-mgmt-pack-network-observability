@@ -30,9 +30,8 @@ Preview build 1.0.0.000013 (2026-12-15). Each item says whether we saw it, read 
   profile** (seen: a web path showed VIOLATED after 3 tests under its Classic profile while an Intelligent Alarms rule
   needed 4 of 5).
 - **Intelligent Alarms (IA) violations are not shown.** AppNeta's API has no read call for a path's active IA alarms;
-  IA alarms reach other systems only through AppNeta's webhook. The AppNeta team expects the IA data in its v4 API in
-  Q1 2027, and plans to retire Classic profiles by June 2027 (AppNeta team, not published dates). A later release will
-  follow that API.
+  IA alarms reach other systems only through AppNeta's webhook. A later release will add them once AppNeta's API offers
+  a way to read them.
 - **A tenant that uses IA only** reports its paths as Indeterminate in the v3 API (AppNeta team), which this pack shows
   as status Indeterminate with no alert. Few if any production tenants are IA only (AppNeta team).
 
@@ -89,7 +88,9 @@ Preview build 1.0.0.000013 (2026-12-15). Each item says whether we saw it, read 
 - AppNeta answers HTTP 429 when called too fast; the pack backs off and retries, and keeps its own concurrency low.
 
 ## Not in this release
-- AppNeta's own alarms (IA or Classic) as VCF alerts.
+- AppNeta's own alarm notifications (Intelligent Alarms) in VCF. The VCF alerts in this release follow each path's
+  AppNeta status (threshold violated, connectivity lost, not monitored, monitoring point offline, web path failing); see
+  the alerts section of [Install and configure](INSTALL.md).
 - Links between AppNeta paths and VCF objects (VMs, hosts, applications). Paths do not know which VM or application
   they serve; this needs your own tags or custom groups (VCF custom groups can match the path's Tags property).
 - Hop-level matching to network devices.
