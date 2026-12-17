@@ -78,8 +78,8 @@
     <rect x="730" y="298" width="220" height="42" rx="8" fill="#ffffff" stroke="#c9d6e3"/>
     <text x="840" y="324" text-anchor="middle" fill="#1f2d3a">Links into the source tool</text>
   </g>
-  <text x="840" y="376" text-anchor="middle" font-size="12.5" font-style="italic" fill="#4a5866">next to the private cloud you</text>
-  <text x="840" y="392" text-anchor="middle" font-size="12.5" font-style="italic" fill="#4a5866">already monitor there</text>
+  <text x="840" y="376" text-anchor="middle" font-size="12.5" font-style="italic" fill="#4a5866">in the same console as your</text>
+  <text x="840" y="392" text-anchor="middle" font-size="12.5" font-style="italic" fill="#4a5866">hosts, VMs and clusters</text>
 
   <!-- footer -->
   <text x="500" y="452" text-anchor="middle" font-size="12" fill="#5b6b7b">Cloud and network teams look at the same objects and the same alerts, in one console.</text>

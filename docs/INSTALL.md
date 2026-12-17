@@ -9,7 +9,10 @@ status). Status alerts, links from each path into the AppNeta portal, and five d
 
 ## Requirements
 - VCF Operations 9.1 or later (9.1 is the only version tested, and the pack declares 9.1.0 as its minimum).
-- An AppNeta tenant (for example `yourcompany.pm.appneta.com`) and an **API token** for the organization to monitor.
+- For each AppNeta organization to monitor, three values for the VCF Operations account:
+    - its **Organization ID**, a number: it appears in the address of AppNeta portal pages as `st=<number>`;
+    - your **tenant host**, the AppNeta portal host name (for example `yourcompany.pm.appneta.com`);
+    - an **API token** for that organization, created in the AppNeta portal under your user profile > **API Access Tokens**.
 - The VCF Operations collector must reach the tenant over HTTPS (443). The pack trusts the certificate you accept when
   you add the account; it never turns certificate checks off.
 

@@ -16,8 +16,8 @@ VMware stack ([Broadcom documentation](https://techdocs.broadcom.com/us/en/vmwar
 It is a `.pak` file that an administrator installs from the Repository tab. Once installed, the pack adds the source's
 objects, metrics, properties and relationships to VCF Operations, together with alerts and dashboards for them. The value:
 
-- **One console.** The team that runs the private cloud sees the other source's state where it already works, without
-  switching tools or logins.
+- **One console.** The team that runs the private cloud sees the health of systems outside the VMware stack (here, the
+  network) in the console it already uses, without switching tools or logins.
 - **The same tooling for everything.** The new objects get VCF Operations' own alerting, policies, dashboards, views,
   reports, history and search, and the team's existing processes (notifications, ticketing) apply to them too.
 - **Shared facts across teams.** The infrastructure team and the team that owns the source look at the same objects and
@@ -50,24 +50,31 @@ Phase II is planned as an upgrade of this same pack, so the accounts and objects
 
 - **Objects:** AppNeta Organization > Monitoring Point > Network Path > Route Network, and Web Path (under its monitoring
   point and its related network path).
-- **Network path metrics:** latency, round trip time, data loss, jitter, capacity, and status; dual-ended paths also by
-  direction. Each path's current route as route networks in route order, with the hops each network answered.
+- **Network path metrics:** latency, round trip time, data loss, jitter, capacity and status. For paths tested in both
+  directions (dual-ended paths), inbound and outbound separately.
+- **Routes:** each path's current route, as the networks it crosses in order (grouped by AS), with the hops each network
+  answered.
 - **Web path metrics:** transaction time (network, server and browser parts), availability, HTTP status code, status.
 - **Alerts** that follow AppNeta's own status: path threshold violated (naming the broken threshold and the measured value),
   lost connectivity, not being monitored, monitoring point offline, web path test violated or failing.
-- **ACTIONS links** from a network path or web path to its page in the AppNeta portal.
-- **Five dashboards**, none tied to one account: Executive Summary, Deployment Summary, Path Route, End to End, Web Paths.
+- **Links to AppNeta:** from a network path or web path, the Actions menu (labelled ACTIONS in VCF Operations) opens that
+  path's page in the AppNeta portal.
+- **Five dashboards** that work for every AppNeta organization you add (nothing in them is preset to one organization):
+  Executive Summary, Deployment Summary, Path Route, End to End, Web Paths.
 
 ## Requirements
 
 - VCF Operations **9.1** or later (9.1 is the version we tested; the pack declares 9.1.0 as its minimum).
-- An AppNeta tenant and an **API token** for the organization to monitor.
+- For each AppNeta organization to monitor, three values for the VCF Operations account:
+    - its **Organization ID**, a number: it appears in the address of AppNeta portal pages as `st=<number>`;
+    - your **tenant host**, the AppNeta portal host name (for example `yourcompany.pm.appneta.com`);
+    - an **API token** for that organization, created in the AppNeta portal under your user profile > **API Access Tokens**.
 - The VCF Operations collector must reach the tenant over HTTPS (443). The pack trusts the certificate you accept when you
   add the account; it never turns certificate checks off.
 
 ## Download
 
-Get the `.pak` file and `SHA256SUMS.txt` from the [Releases page](https://github.com/DXNETOPS-FieldDev/vcf-mgmt-pack-network-observability/releases) (the newest build is at the top). Check the file before you upload it:
+Download the `.pak` file and `SHA256SUMS.txt` from the [Releases page](https://github.com/DXNETOPS-FieldDev/vcf-mgmt-pack-network-observability/releases) (the newest build is at the top) to the same local folder. Before you upload the `.pak` to VCF Operations, run this in that folder to check that the file downloaded intact:
 
 ```
 shasum -a 256 -c SHA256SUMS.txt          # macOS or Linux, in the download folder
